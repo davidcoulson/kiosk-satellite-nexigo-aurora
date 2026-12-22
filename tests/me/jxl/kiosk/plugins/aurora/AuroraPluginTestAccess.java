@@ -206,6 +206,10 @@ public final class AuroraPluginTestAccess {
             @Override public Shell.Runner create(PluginHost h) { throw new AssertionError("Shizuku not wanted"); }
         });
         plugin.start(host, settings("Auto", 30));
+        // Every text sensor is listed by the time start returns, before any has a value.
+        for (String key : new String[] {"showing", "cec", "cec_before_boot", "video_format", "correction"}) {
+            assert host.texts.containsKey(key) : "text sensor listed at start: " + key + " in " + host.texts.keySet();
+        }
         waitFor(host, "picture");
         assert shell.scripts.contains(Projector.STAY_ON_SCRIPT) : "stay-on guards applied at start";
         assert Boolean.TRUE.equals(host.binary.get("stays_on")) : "stays on";

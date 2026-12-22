@@ -208,6 +208,13 @@ public final class AuroraPlugin implements KioskPlugin {
         host.publishSelect("front_leds", "Front LEDs", Projector.LEDS, null);
         host.publishSensor("laser_hours", "Laser hours", sensorMeta("h", "duration", "total_increasing", 1), null);
         host.publishBinarySensor("eye_protect", "Eye protection", "", null);
+        // The text sensors too, unknown until they have something to say: one first published later
+        // is missing from the entity list a kiosk restart sends, and Home Assistant drops it.
+        host.publishTextSensor("showing", "Showing", null);
+        host.publishTextSensor("cec", "Last CEC message", null);
+        host.publishTextSensor("cec_before_boot", "CEC before last boot", null);
+        host.publishTextSensor("video_format", "Video format", null);
+        host.publishTextSensor("correction", "Last correction", null);
         vendorWorker = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() {
             @Override public Thread newThread(Runnable r) {
                 Thread t = new Thread(r, "nexigo-aurora-vendor");

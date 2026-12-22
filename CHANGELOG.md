@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Plugin 0.4.12: the text sensors (Showing, Last CEC message, CEC before last boot, Video format, Last correction) are listed from the start as unknown. A Kiosk Satellite restart while the projector was in standby left them out of the entity list, so Home Assistant dropped them and automations using them broke.
+
 - Plugin 0.4.11: Power turning the picture off also pauses the show.
 
 - Plugin 0.4.10: Power is told by the vendor menu flag (cur.prj.inShutdownPage) being up; 0.4.9 looked for a log line that is only written when the menu service first starts.
