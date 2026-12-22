@@ -210,6 +210,7 @@ public final class AuroraPluginTestAccess {
         for (String key : new String[] {"showing", "cec", "cec_before_boot", "video_format", "correction"}) {
             assert host.texts.containsKey(key) : "text sensor listed at start: " + key + " in " + host.texts.keySet();
         }
+        assert host.sensors.containsKey("laser_temp") && host.sensors.containsKey("fan_speed") : "laser temperature and fan speed listed at start: " + host.sensors.keySet();
         waitFor(host, "picture");
         assert shell.scripts.contains(Projector.STAY_ON_SCRIPT) : "stay-on guards applied at start";
         assert Boolean.TRUE.equals(host.binary.get("stays_on")) : "stays on";

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Plugin 0.4.13: Laser temperature and Fan speed are listed from the start too, as unknown until the picture is on. They are only read while it is, so a restart in standby dropped them like the text sensors. The per-NTC temperatures still appear only once reported.
+
 - Plugin 0.4.12: the text sensors (Showing, Last CEC message, CEC before last boot, Video format, Last correction) are listed from the start as unknown. A Kiosk Satellite restart while the projector was in standby left them out of the entity list, so Home Assistant dropped them and automations using them broke.
 
 - Plugin 0.4.11: Power turning the picture off also pauses the show.

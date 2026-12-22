@@ -215,6 +215,10 @@ public final class AuroraPlugin implements KioskPlugin {
         host.publishTextSensor("cec_before_boot", "CEC before last boot", null);
         host.publishTextSensor("video_format", "Video format", null);
         host.publishTextSensor("correction", "Last correction", null);
+        // Laser temperature and fan speed are only read while the picture is on; automations use
+        // them. The per-NTC temperatures stay unpublished until reported (see publish).
+        host.publishSensor("laser_temp", "Laser temperature", sensorMeta("°C", "temperature", "measurement", 0), null);
+        host.publishSensor("fan_speed", "Fan speed", sensorMeta("%", null, "measurement", 0), null);
         vendorWorker = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() {
             @Override public Thread newThread(Runnable r) {
                 Thread t = new Thread(r, "nexigo-aurora-vendor");
