@@ -962,7 +962,9 @@ public final class AuroraPlugin implements KioskPlugin {
 
     private static boolean adbOk(Shell.Runner adb) {
         Shell.Result r = adb.run(Projector.ADB_PROBE_SCRIPT, 4000);
-        return r.ok() && r.stdout.contains("uid=2000");
+        // Root (adbd after `adb root` on the userdebug firmware) can do all the shell user can: on
+        // 2026-12-22 refusing it left Showing, the log and CEC unread until the next reboot.
+        return r.ok() && (r.stdout.contains("uid=2000") || r.stdout.startsWith("uid=0("));
     }
 
     /** adbd's port on the stock firmware; a manifest number setting for it was refused by the host's range check. */

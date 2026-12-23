@@ -120,6 +120,22 @@ public final class AuroraPluginTestAccess {
         assert host.status.contains("via direct (+ADB for the log)") : "status names both: " + host.status;
         plugin.stop();
 
+        // adbd running as root (after `adb root`) is still taken for the log.
+        FakeShell shellR = new FakeShell();
+        shellR.pollAnswer = POLL_ANSWER.replaceAll("temps=[^\n]*\n", "temps=\n");
+        final FakeAdb root = new FakeAdb() { @Override public Shell.Result run(String script, int timeoutMs) {
+            if (script.equals(Projector.ADB_PROBE_SCRIPT)) { scripts.add(script); return new Shell.Result(0, "uid=0(root) gid=0(root) groups=0(root)\n", "", false); }
+            return super.run(script, timeoutMs);
+        } };
+        FakeHost hostR = new FakeHost();
+        AuroraPlugin pluginR = new AuroraPlugin(shellR, null, new AuroraPlugin.AdbFactory() { @Override public Shell.Runner create(int port) { return root; } });
+        pluginR.start(hostR, settings("Auto", 30));
+        waitFor(hostR, "picture");
+        Thread.sleep(150);
+        assert root.scripts.contains(Projector.TEMPS_SCRIPT) : "the log read through a root adbd";
+        assert hostR.status.contains("via direct (+ADB for the log)") : "root adbd is the log channel: " + hostR.status;
+        pluginR.stop();
+
         // Direct refused and adbd up: ADB carries everything.
         FakeShell down = new FakeShell();
         down.probeOk = false;
